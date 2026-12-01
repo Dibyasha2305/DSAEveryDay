@@ -8,19 +8,22 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
+
         ListNode* prev = nullptr;
         ListNode* curr = head;
+        ListNode* temp = nullptr;
 
         while (curr != nullptr) {
-            ListNode* next = curr->next; // save next node
-            curr->next = prev;           // reverse the pointer
-            prev = curr;                 // move prev forward
-            curr = next;                 // move curr forward
-        }
 
+            temp = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = temp;
+        }
         return prev;
     }
 };
