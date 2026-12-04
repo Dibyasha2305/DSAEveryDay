@@ -1,11 +1,10 @@
-
 class Solution {
 public:
     void reorderList(ListNode* head) {
 
         if (!head || !head->next) return;
 
-        // STEP 1: Find the middle
+        // STEP 1: Find middle
         ListNode* slow = head;
         ListNode* fast = head;
 
@@ -14,34 +13,34 @@ public:
             fast = fast->next->next;
         }
 
-        // STEP 2: Reverse the second half
-        ListNode* second = slow->next;
+        // STEP 2: Reverse second half
+        ListNode* tail = slow->next;
         slow->next = nullptr;
 
         ListNode* prev = nullptr;
-        ListNode* curr = second;
 
-        while (curr) {
-            ListNode* nextNode = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = nextNode;
+        while (tail != nullptr) {
+            ListNode* temp = tail->next;
+            tail->next = prev;
+            prev = tail;
+            tail = temp;
         }
 
-        second = prev;
+        tail = prev;
 
-        // STEP 3: Merge both halves
-        ListNode* first = head;
+        // STEP 3: Reorder using curr and tail
+        ListNode* curr = head;
 
-        while (second) {
-            ListNode* firstNext = first->next;
-            ListNode* secondNext = second->next;
+        while (tail != nullptr) {
 
-            first->next = second;
-            second->next = firstNext;
+            ListNode* temp = curr->next;
+            ListNode* temp2 = tail->next;
 
-            first = firstNext;
-            second = secondNext;
+            curr->next = tail;
+            tail->next = temp;
+
+            curr = temp;
+            tail = temp2;
         }
     }
 };
