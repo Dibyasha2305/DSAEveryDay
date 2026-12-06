@@ -1,21 +1,26 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        int slow = nums[0];
-        int fast = nums[0];
-
-
-        do {
-            slow = nums[slow];
-            fast = nums[nums[fast]];
-        } while (slow != fast);
-
-        slow = nums[0];
-        while (slow != fast) {
-            slow = nums[slow];
-            fast = nums[fast];
+       
+       int slow=0,fast=0;
+       while(1)
+       {
+        slow=nums[slow];
+        fast=nums[fast];
+        fast=nums[fast];
+        if(slow==fast)
+        {
+            break;
         }
-
-        return slow;
+       }
+       fast=0;
+       while(1)
+       {
+        slow=nums[slow];
+        fast=nums[fast];
+        if(slow==fast)
+            break;
+       }
+       return slow;
     }
 };
