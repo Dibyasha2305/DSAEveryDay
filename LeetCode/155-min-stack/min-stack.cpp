@@ -1,16 +1,19 @@
+
+    
 class MinStack {
 public:
     stack<int> st;
     stack<int> minSt;
 
     MinStack() {
+        
     }
 
-    void push(int value) {
-        st.push(value);
+    void push(int val) {
+        st.push(val);
 
-        if (minSt.empty() || value <= minSt.top()) {
-            minSt.push(value);
+        if (minSt.empty() || val <= minSt.top()) {
+            minSt.push(val);
         }
     }
 
@@ -30,6 +33,7 @@ public:
         return minSt.top();
     }
 };
+
 /**
  * Your MinStack object will be instantiated and called as such:
  * MinStack* obj = new MinStack();
